@@ -1,0 +1,268 @@
+:root {
+  --bg: #07080c;
+  --panel: rgba(16, 18, 25, 0.92);
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.11);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f8f3ea;
+  --muted: #aca295;
+  --gold: #d9b76f;
+  --gold-bright: #f7dc91;
+  --jade: #75d8b0;
+  --blue: #9fb8ff;
+  --shadow: 0 34px 110px rgba(0, 0, 0, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 16% 12%, rgba(217, 183, 111, 0.22), transparent 31%),
+    radial-gradient(circle at 85% 18%, rgba(117, 216, 176, 0.15), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(159, 184, 255, 0.1), transparent 32%),
+    linear-gradient(145deg, #07080c 0%, #171a22 50%, #08090d 100%);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.clock-board {
+  width: min(100%, 1040px);
+  display: grid;
+  gap: 18px;
+}
+
+.hero-clock,
+.myanmar-card,
+.world-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 48%),
+    var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+}
+
+.hero-clock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 8vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1;
+}
+
+.local-date {
+  min-width: 190px;
+  padding: 14px 16px;
+  border: 1px solid rgba(217, 183, 111, 0.28);
+  border-radius: 8px;
+  background: rgba(217, 183, 111, 0.08);
+  text-align: right;
+}
+
+.local-date span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.local-date strong {
+  color: var(--gold-bright);
+  font-size: 1rem;
+}
+
+.myanmar-card {
+  min-height: 340px;
+  padding: clamp(22px, 4vw, 38px);
+  background:
+    linear-gradient(135deg, rgba(217, 183, 111, 0.16), rgba(117, 216, 176, 0.08)),
+    var(--panel);
+}
+
+.card-topline,
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.zone-badge,
+.section-heading span {
+  flex: 0 0 auto;
+  padding: 10px 13px;
+  border: 1px solid rgba(217, 183, 111, 0.34);
+  border-radius: 999px;
+  color: var(--gold-bright);
+  background: rgba(217, 183, 111, 0.09);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.main-time {
+  margin-top: 34px;
+  color: var(--text);
+  font-size: clamp(3.7rem, 12vw, 8.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.main-period {
+  margin-top: 8px;
+  color: var(--jade);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.sub-date {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.world-section {
+  padding: clamp(20px, 4vw, 30px);
+}
+
+.section-heading {
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 0;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.world-card {
+  min-height: 150px;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: var(--glass);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.world-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(217, 183, 111, 0.35);
+  background: var(--glass-strong);
+}
+
+.city-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.city-name {
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.city-zone {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.world-time {
+  color: var(--gold-bright);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.world-date {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .world-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    padding: 14px;
+    align-items: start;
+  }
+
+  .hero-clock {
+    display: grid;
+  }
+
+  .local-date {
+    width: 100%;
+    text-align: left;
+  }
+
+  .card-topline {
+    display: grid;
+  }
+
+  .zone-badge {
+    width: fit-content;
+  }
+
+  .world-grid {
+    grid-template-columns: 1fr;
+  }
+}

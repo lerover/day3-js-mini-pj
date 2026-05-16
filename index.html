@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="clock-board" aria-label="Digital clock dashboard">
+      <header class="hero-clock">
+        <div class="title-block">
+          <p class="eyebrow">Signature Timepiece</p>
+          <h1>Digital Clock</h1>
+        </div>
+
+        <div class="local-date">
+          <span id="localDay">Saturday</span>
+          <strong id="localDate">May 16, 2026</strong>
+        </div>
+      </header>
+
+      <section class="myanmar-card" aria-label="Myanmar time">
+        <div class="card-topline">
+          <div>
+            <p class="eyebrow">Myanmar Time</p>
+            <h2>Yangon</h2>
+          </div>
+          <span class="zone-badge">UTC +06:30</span>
+        </div>
+
+        <div class="main-time" id="myanmarTime">00:00:00</div>
+        <div class="main-period" id="myanmarPeriod">AM</div>
+        <p class="sub-date" id="myanmarDate">Loading date</p>
+      </section>
+
+      <section class="world-section" aria-label="World clocks">
+        <div class="section-heading">
+          <p class="eyebrow">World Clocks</p>
+          <span id="syncLabel">Live</span>
+        </div>
+
+        <div class="world-grid" id="worldGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
